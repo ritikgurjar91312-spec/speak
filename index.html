@@ -1,0 +1,339 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="dark">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ritik Gurjar | Portfolio</title>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+    <style>
+        :root {
+            --bg: #0f0f1a;
+            --card: #1a1a2e;
+            --accent: #7f8cff;
+            --accent2: #ff6b9d;
+            --text: #e0e0e0;
+            --muted: #888;
+            --border: #2a2a45;
+            --highlight: rgba(127,140,255,0.25);
+        }
+        [data-theme="light"] {
+            --bg: #f4f6ff;
+            --card: #ffffff;
+            --accent: #4f5bd5;
+            --accent2: #e0245e;
+            --text: #1a1a2e;
+            --muted: #666;
+            --border: #d0d4f0;
+            --highlight: rgba(79,91,213,0.15);
+        }
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body {
+            font-family: 'Segoe UI', Arial, sans-serif;
+            background: var(--bg); color: var(--text);
+            line-height: 1.7; transition: background 0.3s, color 0.3s;
+            padding-bottom: 70px;
+        }
+
+        /* ── Header ── */
+        header {
+            background: var(--card);
+            border-bottom: 1px solid var(--border);
+            padding: 2.5rem 1.5rem 1.5rem;
+            text-align: center;
+            position: relative;
+        }
+        .avatar {
+            width: 90px; height: 90px; border-radius: 50%;
+            background: linear-gradient(135deg, var(--accent), var(--accent2));
+            display: flex; align-items: center; justify-content: center;
+            font-size: 2.2rem; margin: 0 auto 1rem; color: #fff;
+            box-shadow: 0 4px 20px rgba(127,140,255,0.4);
+        }
+        header h1 { font-size: 2rem; letter-spacing: 1px; }
+        header .subtitle { color: var(--muted); margin: 0.3rem 0 1.2rem; font-size: 0.95rem; }
+
+        nav ul { list-style: none; display: flex; justify-content: center; gap: 1.2rem; flex-wrap: wrap; }
+        nav a {
+            color: var(--muted); text-decoration: none; font-size: 0.9rem;
+            padding: 0.3rem 0.8rem; border-radius: 20px; transition: all 0.2s;
+        }
+        nav a:hover { background: var(--accent); color: #fff; }
+
+        /* Theme toggle */
+        #theme-toggle {
+            position: absolute; top: 1.2rem; right: 1.2rem;
+            background: none; border: 1px solid var(--border);
+            color: var(--text); padding: 0.4rem 0.7rem;
+            border-radius: 20px; cursor: pointer; font-size: 1rem;
+            transition: all 0.2s;
+        }
+        #theme-toggle:hover { background: var(--accent); color: #fff; border-color: var(--accent); }
+
+        /* ── Main ── */
+        main { max-width: 860px; margin: 2rem auto; padding: 0 1.2rem; }
+
+        section {
+            background: var(--card); border: 1px solid var(--border);
+            border-radius: 12px; padding: 1.5rem; margin-bottom: 1.5rem;
+            transition: box-shadow 0.3s;
+            animation: fadeUp 0.5s ease both;
+        }
+        section:hover { box-shadow: 0 4px 24px rgba(127,140,255,0.12); }
+
+        @keyframes fadeUp {
+            from { opacity: 0; transform: translateY(18px); }
+            to   { opacity: 1; transform: translateY(0); }
+        }
+        section:nth-child(1) { animation-delay: 0.05s; }
+        section:nth-child(2) { animation-delay: 0.1s; }
+        section:nth-child(3) { animation-delay: 0.15s; }
+        section:nth-child(4) { animation-delay: 0.2s; }
+        section:nth-child(5) { animation-delay: 0.25s; }
+        section:nth-child(6) { animation-delay: 0.3s; }
+
+        .section-header { display: flex; align-items: center; gap: 0.6rem; margin-bottom: 1rem; }
+        .section-header h2 { font-size: 1.25rem; flex: 1; }
+        .section-header i { color: var(--accent); font-size: 1.1rem; }
+
+        .read-btn {
+            background: none; border: 1px solid var(--accent); color: var(--accent);
+            padding: 0.2rem 0.6rem; border-radius: 20px; cursor: pointer;
+            font-size: 0.72rem; transition: all 0.2s; white-space: nowrap;
+        }
+        .read-btn:hover { background: var(--accent); color: #fff; }
+
+        /* Skills grid */
+        .skills-grid {
+            display: grid; grid-template-columns: repeat(auto-fill, minmax(110px, 1fr)); gap: 0.7rem;
+        }
+        .skill-tag {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 8px; padding: 0.5rem 0.8rem;
+            text-align: center; font-size: 0.85rem; transition: all 0.2s;
+        }
+        .skill-tag:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Projects */
+        .projects-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); gap: 1rem; }
+        .project-card {
+            background: var(--bg); border: 1px solid var(--border);
+            border-radius: 10px; padding: 1rem; transition: all 0.2s;
+        }
+        .project-card:hover { border-color: var(--accent); transform: translateY(-2px); }
+        .project-card h3 { font-size: 0.95rem; margin-bottom: 0.4rem; color: var(--accent); }
+        .project-card p { font-size: 0.83rem; color: var(--muted); }
+
+        /* Education */
+        .edu-item { display: flex; gap: 1rem; margin-bottom: 0.8rem; }
+        .edu-year {
+            min-width: 70px; font-size: 0.78rem; color: var(--accent);
+            font-weight: bold; padding-top: 0.1rem;
+        }
+        .edu-item h3 { font-size: 0.95rem; }
+        .edu-item p { font-size: 0.82rem; color: var(--muted); }
+
+        /* Certifications */
+        .cert-list { list-style: none; }
+        .cert-list li {
+            padding: 0.5rem 0; border-bottom: 1px solid var(--border);
+            font-size: 0.88rem; display: flex; align-items: center; gap: 0.5rem;
+        }
+        .cert-list li:last-child { border-bottom: none; }
+        .cert-list i { color: var(--accent2); font-size: 0.8rem; }
+
+        /* Social links */
+        .social-links { display: flex; gap: 0.8rem; flex-wrap: wrap; margin-top: 0.8rem; }
+        .social-links a {
+            display: flex; align-items: center; gap: 0.4rem;
+            background: var(--bg); border: 1px solid var(--border);
+            color: var(--text); text-decoration: none;
+            padding: 0.4rem 0.9rem; border-radius: 20px; font-size: 0.83rem;
+            transition: all 0.2s;
+        }
+        .social-links a:hover { border-color: var(--accent); color: var(--accent); }
+
+        /* Highlight */
+        .tts-highlight { background: var(--highlight); border-radius: 3px; transition: background 0.3s; }
+
+        /* Footer */
+        footer {
+            text-align: center; padding: 1rem;
+            background: var(--card); border-top: 1px solid var(--border);
+            color: var(--muted); font-size: 0.82rem;
+        }
+
+        /* ── TTS Bar ── */
+        #tts-bar {
+            position: fixed; bottom: 0; left: 0; right: 0;
+            background: var(--card); border-top: 1px solid var(--border);
+            display: flex; align-items: center; gap: 0.6rem;
+            padding: 0.6rem 1.2rem; z-index: 200; flex-wrap: wrap;
+        }
+        #tts-bar .tts-label { font-size: 0.8rem; color: var(--muted); }
+        #tts-bar button {
+            background: var(--accent); color: #fff; border: none;
+            padding: 0.35rem 0.9rem; border-radius: 20px;
+            cursor: pointer; font-size: 0.8rem; transition: opacity 0.2s;
+        }
+        #tts-bar button:hover { opacity: 0.85; }
+        #tts-bar select {
+            background: var(--bg); color: var(--text);
+            border: 1px solid var(--border); border-radius: 20px;
+            padding: 0.3rem 0.6rem; font-size: 0.78rem; max-width: 150px;
+        }
+        #tts-bar label { font-size: 0.78rem; color: var(--muted); display: flex; align-items: center; gap: 0.3rem; }
+        #tts-bar input[type=range] { width: 70px; accent-color: var(--accent); }
+        #tts-status { font-size: 0.78rem; color: var(--accent); margin-left: auto; }
+
+        /* ── Responsive ── */
+        @media (max-width: 600px) {
+            header h1 { font-size: 1.5rem; }
+            .projects-grid { grid-template-columns: 1fr; }
+            .skills-grid { grid-template-columns: repeat(auto-fill, minmax(90px, 1fr)); }
+            #tts-bar { gap: 0.4rem; padding: 0.5rem 0.8rem; }
+            #tts-bar select { max-width: 110px; }
+        }
+    </style>
+</head>
+<body>
+
+<header>
+    <button id="theme-toggle" title="Toggle theme"></button>
+    <div class="avatar">RG</div>
+    <h1>Ritik Gurjar</h1>
+    <p class="subtitle">BCA Student · Web Developer</p>
+    <nav>
+        <ul>
+            <li><a href="#about">About</a></li>
+            <li><a href="#skills">Skills</a></li>
+            <li><a href="#education">Education</a></li>
+            <li><a href="#projects">Projects</a></li>
+            <li><a href="#certifications">Certifications</a></li>
+            <li><a href="#contact">Contact</a></li>
+        </ul>
+    </nav>
+</header>
+
+<main>
+
+    <section id="about">
+        <div class="section-header">
+            <i class="fa fa-user"></i>
+            <h2>About Me</h2>
+            <button class="read-btn" data-section="about">🔊</button>
+        </div>
+        <p>I am a BCA student passionate about web development and software development.
+           I enjoy building websites and learning new technologies. Always eager to take on
+           new challenges and grow as a developer.</p>
+    </section>
+
+    <section id="skills">
+        <div class="section-header">
+            <i class="fa fa-code"></i>
+            <h2>Skills</h2>
+            <button class="read-btn" data-section="skills">🔊</button>
+        </div>
+        <div class="skills-grid">
+            <div class="skill-tag">HTML</div>
+            <div class="skill-tag">CSS</div>
+            <div class="skill-tag">JavaScript</div>
+            <div class="skill-tag">Java</div>
+            <div class="skill-tag">C++</div>
+            <div class="skill-tag">Git</div>
+            <div class="skill-tag">GitHub</div>
+            <div class="skill-tag">Responsive Design</div>
+        </div>
+    </section>
+
+    <section id="education">
+        <div class="section-header">
+            <i class="fa fa-graduation-cap"></i>
+            <h2>Education</h2>
+            <button class="read-btn" data-section="education">🔊</button>
+        </div>
+        <div class="edu-item">
+            <div class="edu-year">2025 - present</div>
+            <div>
+                <h3>Bachelor of Computer Applications (BCA)</h3>
+                <p>Currently pursuing, focused on software and web development.</p>
+            </div>
+        </div>
+        <div class="edu-item">
+            <div class="edu-year">2024–2025</div>
+            <div>
+                <h3>Higher Secondary (12th)</h3>
+                <p>Science stream with Computer Science.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="projects">
+        <div class="section-header">
+            <i class="fa fa-folder-open"></i>
+            <h2>Projects</h2>
+            <button class="read-btn" data-section="projects">🔊</button>
+        </div>
+        <div class="projects-grid">
+            <div class="project-card">
+                <h3>Hospital Staff Management</h3>
+                <p>Java console-based application to manage hospital staff records.</p>
+            </div>
+            <div class="project-card">
+                <h3>Personal Portfolio Website</h3>
+                <p>A responsive website to showcase my projects and skills.</p>
+            </div>
+            <div class="project-card">
+                <h3>Weather App</h3>
+                <p>PWA weather app with live data and offline support via service worker.</p>
+            </div>
+        </div>
+    </section>
+
+    <section id="certifications">
+        <div class="section-header">
+            <i class="fa fa-certificate"></i>
+            <h2>Certifications</h2>
+            <button class="read-btn" data-section="certifications">🔊</button>
+        </div>
+        <ul class="cert-list">
+            <li><i class="fa fa-check-circle"></i> Responsive Web Design — freeCodeCamp</li>
+            <li><i class="fa fa-check-circle"></i> JavaScript Algorithms & Data Structures — freeCodeCamp</li>
+            <li><i class="fa fa-check-circle"></i> Git & GitHub Basics — Coursera</li>
+        </ul>
+    </section>
+
+    <section id="contact">
+        <div class="section-header">
+            <i class="fa fa-envelope"></i>
+            <h2>Contact Me</h2>
+            <button class="read-btn" data-section="contact">🔊</button>
+        </div>
+        <p>Email: ritikgurjar91312@email.com</p>
+        <div class="social-links">
+            <a href="#"><i class="fab fa-github"></i> GitHub</a>
+            <a href="#"><i class="fab fa-linkedin"></i> LinkedIn</a>
+            <a href="#"><i class="fab fa-twitter"></i> Twitter</a>
+        </div>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 Ritik Gurjar. All rights reserved.</p>
+</footer>
+
+<!-- TTS Bar -->
+<div id="tts-bar">
+    <span class="tts-label">🔊</span>
+    <button id="btn-read-all">Read All</button>
+    <button id="btn-pause">Pause</button>
+    <button id="btn-stop">Stop</button>
+    <select id="voice-select" title="Select voice"></select>
+    <label>Speed <input id="rate" type="range" min="0.5" max="2" step="0.1" value="1"></label>
+    <span id="tts-status"></span>
+</div>
+
+<script src="tts.js"></script>
+</body>
+</html>
